@@ -1,0 +1,97 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 🌍 Earth-brown background blend */
+  background: linear-gradient(
+    135deg,
+    #1f1b16,
+    #2d261f,
+    #3a2f25
+  );
+}
+
+/* CONTAINER */
+.login-container {
+  text-align: center;
+  background: rgba(42, 36, 31, 0.75); /* earth glass */
+  padding: 50px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  max-width: 720px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* TITLE */
+.login-title {
+  font-size: 30px;
+  color: #e4d6bf;
+  margin-bottom: 40px;
+  letter-spacing: 0.8px;
+}
+
+/* BOX GRID */
+.login-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* COMMON BOX STYLE */
+.login-box {
+  padding: 42px 20px;
+  border-radius: 22px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+/* TEXT */
+.login-box h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+  letter-spacing: 0.6px;
+}
+
+.login-box p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 🌲 CUSTOMER — Forest Green */
+.login-box.customer {
+  background: linear-gradient(
+    135deg,
+    #2f5d50,
+    #1f3f36
+  );
+}
+
+/* 🌲 ADMIN — Deeper Forest Green */
+.login-box.admin {
+  background: linear-gradient(
+    135deg,
+    #3b6b4f,
+    #274a37
+  );
+}
+
+/* HOVER EFFECT */
+.login-box:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 30px 55px rgba(20, 70, 45, 0.6);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .login-boxes {
+    grid-template-columns: 1fr;
+  }
+}
