@@ -28,10 +28,9 @@ const History = () => {
     toast.success("Product updated successfully ✏️");
   };
 
-  // ✅ DELETE HANDLER
   const handleDelete = (id) => {
-    deleteProduct(id);
-    removeDeletedProductFromCart(id);
+    deleteProduct(id);                  
+    removeDeletedProductFromCart(id);   
     toast.error("Product deleted permanently ❌");
   };
 
@@ -57,7 +56,6 @@ const History = () => {
             <tbody>
               {products.map((item) => (
                 <tr key={item.id}>
-                  {/* Name */}
                   <td>
                     {editId === item.id ? (
                       <input
@@ -70,7 +68,6 @@ const History = () => {
                     )}
                   </td>
 
-                  {/* Price */}
                   <td>
                     {editId === item.id ? (
                       <input
@@ -83,7 +80,6 @@ const History = () => {
                     )}
                   </td>
 
-                  {/* Quantity */}
                   <td>
                     {editId === item.id ? (
                       <input
@@ -96,7 +92,6 @@ const History = () => {
                     )}
                   </td>
 
-                  {/* Category */}
                   <td>
                     {editId === item.id ? (
                       <select
@@ -114,7 +109,6 @@ const History = () => {
                     )}
                   </td>
 
-                  {/* Actions */}
                   <td>
                     {editId === item.id ? (
                       <button onClick={saveEdit} className="save-btn">

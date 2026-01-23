@@ -6,7 +6,14 @@ import "./Navbar.css";
 const Navbar = () => {
   const navigate = useNavigate();
   const role = localStorage.getItem("role");
+
   const { cart } = useContext(CartContext);
+
+  // ✅ Total quantity sum
+  const cartCount = cart.reduce(
+    (sum, item) => sum + item.cartQty,
+    0
+  );
 
   const logout = () => {
     localStorage.clear();
@@ -15,7 +22,7 @@ const Navbar = () => {
 
   return (
     <nav className="navbar">
-      <h3>Product Management</h3>
+      <h3>D-CART</h3>
 
       <div>
         {role === "admin" && (
@@ -31,10 +38,11 @@ const Navbar = () => {
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
 
+            {/* ✅ CART WITH BADGE */}
             <Link to="/cart" className="cart-link">
               Cart
-              {cart.length > 0 && (
-                <span className="cart-badge">{cart.length}</span>
+              {cartCount > 0 && (
+                <span className="cart-badge">{cartCount}</span>
               )}
             </Link>
           </>

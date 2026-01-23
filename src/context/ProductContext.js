@@ -6,7 +6,7 @@ const ProductProvider = ({ children }) => {
 
   const [products, setProducts] = useState([]);
 
-  // ADD or MERGE PRODUCT
+  // ✅ ADD or MERGE PRODUCT
   const addProduct = (newProduct) => {
     setProducts((prev) => {
       const existing = prev.find(
@@ -31,7 +31,7 @@ const ProductProvider = ({ children }) => {
     });
   };
 
-  // UPDATE PRODUCT (Edit)
+  // ✅ UPDATE PRODUCT (Edit in History)
   const updateProduct = (updatedProduct) => {
     setProducts((prev) =>
       prev.map((item) =>
@@ -40,14 +40,36 @@ const ProductProvider = ({ children }) => {
     );
   };
 
-  // ✅ DELETE PRODUCT
+  // ✅ DELETE PRODUCT (Admin Delete)
   const deleteProduct = (id) => {
     setProducts((prev) => prev.filter((item) => item.id !== id));
   };
 
+  // ✅ REDUCE STOCK AFTER ORDER
+  const reduceStock = (cartItems) => {
+    setProducts((prevProducts) =>
+      prevProducts.map((product) => {
+        const cartItem = cartItems.find((c) => c.id === product.id);
+        if (cartItem) {
+          return {
+            ...product,
+            quantity: product.quantity - cartItem.cartQuantity
+          };
+        }
+        return product;
+      })
+    );
+  };
+
   return (
     <ProductContext.Provider
-      value={{ products, addProduct, updateProduct, deleteProduct }}
+      value={{
+        products,
+        addProduct,
+        updateProduct,
+        deleteProduct,
+        reduceStock
+      }}
     >
       {children}
     </ProductContext.Provider>
